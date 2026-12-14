@@ -65,8 +65,7 @@ public class Spaceship extends Entity implements Destructible {
         this.invulnTimer = 0;
         this.shield = null;
         this.activeUpgrade = null;
-
-}
+    }
 
     public void setFiringEnabled(boolean enabled) {
         this.firingEnabled = enabled;
@@ -127,7 +126,8 @@ public class Spaceship extends Entity implements Destructible {
         fireCooldown = fireRate;
     }
 
-        public void rewardKill(int kills) {
+
+    public void rewardKill(int kills) {
     }
 
     public void heal(int amount) {
@@ -157,6 +157,20 @@ public class Spaceship extends Entity implements Destructible {
         this.weapon = enabled
             ? new SpreadWeapon(screenWidth, boltFrames)
             : new StandardWeapon(screenWidth, boltFrames);
+    }
+
+    public Weapon getWeapon() {
+        return weapon;
+    }
+
+    public void equipWeapon(Weapon newWeapon) {
+        spreadEnabled = false;
+        this.weapon = newWeapon;
+    }
+
+    public void resetWeapon() {
+        spreadEnabled = false;
+        this.weapon = new StandardWeapon(screenWidth, boltFrames);
     }
 
     public void setFireRate(int frames) {
@@ -215,9 +229,5 @@ public class Spaceship extends Entity implements Destructible {
         }
     }
 }
-
-
-
-
 
 
